@@ -15,7 +15,7 @@ class Products(Base):
     description = Column(Text)
     price = Column(Float, nullable=False)
     categories_id = Column(Integer, ForeignKey('categories.id'))
-    supplier_id = Column(Integer, ForeignKey('suppliers.id'))
+    # supplier_id = Column(Integer, ForeignKey('suppliers.id'))
     stock = Column(Integer)
 
     # default column
@@ -25,7 +25,8 @@ class Products(Base):
 
     # Relations
     categorie = relationship('Categories', foreign_keys=[categories_id])
-    supplier = relationship('Suppliers', foreign_keys=[supplier_id])
+    images = relationship('Images')
+    # supplier = relationship('Suppliers', foreign_keys=[supplier_id])
 
 
 # begin #

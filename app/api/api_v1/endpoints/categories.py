@@ -16,7 +16,7 @@ def read_categories(
         relation: str = "[]",
         where: str = "[]",
         db: Session = Depends(deps.get_db),
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Retrieve categories.
@@ -41,7 +41,9 @@ def create_categories(
         *,
         db: Session = Depends(deps.get_db),
         categories_in: schemas.CategoriesCreate,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+
+    #current_user: models.Users = Depends(deps.get_current_active_user),
+
 ) -> Any:
     """
     Create new categories.
@@ -56,7 +58,7 @@ def update_categories(
         db: Session = Depends(deps.get_db),
         categories_id: int,
         categories_in: schemas.CategoriesUpdate,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Update an categories.
@@ -75,7 +77,7 @@ def read_categories(
         where: str = "[]",
         db: Session = Depends(deps.get_db),
         categories_id: int,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Get categories by ID.
@@ -99,7 +101,7 @@ def delete_categories(
         *,
         db: Session = Depends(deps.get_db),
         categories_id: int,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Delete an categories.

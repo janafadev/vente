@@ -6,7 +6,8 @@ python-multipart==0.0.9
 python-dotenv==1.0.1
 email-validator==2.1.1
 requests==2.31.0
-passlib[bcrypt]
+passlib[bcrypt]==1.7.4  # Version spécifique fixe
+bcrypt==4.1.2  # Ajouter bcrypt explicitement
 tenacity==8.3.0
 pydantic==2.7.1
 emails==0.6
@@ -30,3 +31,5 @@ pandas==2.0.3
 sqlalchemy-stubs==0.4
 pydantic[email]
 pytest-cov==4.1.0
+stripe
+httpx==0.28.1

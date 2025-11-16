@@ -20,6 +20,12 @@ class CRUDSuppliers(CRUDBase[Suppliers, SuppliersCreate, SuppliersUpdate]):
     def get_by_field(self, db: Session, *, field: str, value: Any) -> Optional[Suppliers]:
         return db.query(Suppliers).filter(getattr(Suppliers, field) == value).first()
 
+    def get_by_user_id(self, db: Session, *, user_id: int) -> Optional[Suppliers]:
+        """
+        Récupère un supplier par son user_id.
+        """
+        return db.query(Suppliers).filter(Suppliers.user_id == user_id).first()
+
     def delete(self, db: Session, *, id: int) -> Suppliers:
         obj = db.query(Suppliers).filter(Suppliers.id == id).first()
         db.delete(obj)

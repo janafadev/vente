@@ -28,4 +28,13 @@ def init_db(db: Session) -> None:
             address="",
             is_superuser=True,
         )
-        user = crud.users.create(db, obj_in=user_in)  # noqa: F841
+        user = crud.users.create(db, obj_in=user_in) 
+    # noqa: F841
+    country = crud.country.get_multi_where_array(db=db)
+    if len(country)==0:
+        for country in settings.LIST_COUNTRY:
+            country_in=schemas.CountryCreate(
+                name=country['name'],
+                code=country['code'])
+            country =crud.country.create(db=db, obj_in=country_in)
+        

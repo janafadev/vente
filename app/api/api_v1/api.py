@@ -13,6 +13,7 @@ from app.api.api_v1.endpoints import login
 from app.api.api_v1.endpoints import order_details
 from app.api.api_v1.endpoints import deliveries
 from app.api.api_v1.endpoints import payements
+from app.api.api_v1.endpoints import country
 
 api_router = APIRouter()
 api_router.include_router(reviews.router, prefix="/reviews", tags=["reviews"])
@@ -28,3 +29,4 @@ api_router.include_router(login.router, prefix="/login", tags=["login"])
 api_router.include_router(order_details.router, prefix="/order_details", tags=["order_details"])
 api_router.include_router(deliveries.router, prefix="/deliveries", tags=["deliveries"])
 api_router.include_router(payements.router, prefix="/payements", tags=["payements"])
+api_router.include_router(country.router, prefix="/country", tags=["country"])

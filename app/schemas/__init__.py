@@ -72,3 +72,9 @@ from .payements import (
   PayementsUpdate,  
   ResponsePayements
 )
+from .country import ( 
+  Country,  
+  CountryCreate,  
+  CountryUpdate,  
+  ResponseCountry
+)

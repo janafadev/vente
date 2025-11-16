@@ -45,6 +45,23 @@ class Settings(BaseSettings):
     FIRST_NAME_SUPERUSER: str = os.getenv("FIRST_NAME_SUPERUSER")
     FIRST_SUPERUSER_PASSWORD: str = os.getenv("FIRST_SUPERUSER_PASSWORD")
 
+    # Stripe settings
+    STRIPE_SECRET_KEY: Optional[str] = os.getenv("STRIPE_SECRET_KEY")
+    STRIPE_PUBLISHABLE_KEY: Optional[str] = os.getenv("STRIPE_PUBLISHABLE_KEY")
+    STRIPE_WEBHOOK_SECRET: Optional[str] = os.getenv("STRIPE_WEBHOOK_SECRET")
+    LIST_COUNTRY: List[Any] = [
+        {"name": "United States", "code": "US"},
+        {"name": "Canada", "code": "CA"},
+        {"name": "United Kingdom", "code": "UK"},
+        {"name": "Australia", "code": "AU"},
+        {"name": "Germany", "code": "DE"},
+        {"name": "France", "code": "FR"},
+        {"name": "India", "code": "IN"},
+        {"name": "Japan", "code": "JP"},
+        {"name": "China", "code": "CN"},
+        {"name": "Brazil", "code": "BR"}
+    ]
+
     class Config:
         case_sensitive = True
 

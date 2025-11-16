@@ -16,6 +16,9 @@ class Users(Base):
     email = Column(String(255), nullable=False, unique=True, index=True)
     hashed_password = Column(String(255), nullable=False)
     address = Column(Text, nullable=False)
+    city = Column(Text, nullable=False)
+    postal_code = Column(Integer, nullable=False)
+    country_id = Column(Integer, ForeignKey('country.id'))
     phone = Column(String(255))
     role_id = Column(Integer, ForeignKey('roles.id'))
     is_active = Column(Boolean)
@@ -27,6 +30,7 @@ class Users(Base):
 
     # Relations
     role = relationship('Roles', foreign_keys=[role_id])
+    country = relationship('Country', foreign_keys=[country_id])
 
 
 # begin #

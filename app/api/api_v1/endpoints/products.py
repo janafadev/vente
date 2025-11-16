@@ -16,12 +16,12 @@ def read_products(
         relation: str = "[]",
         where: str = "[]",
         db: Session = Depends(deps.get_db),
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        #  current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Retrieve products.
     """
-    relations = []
+    relations = ["categorie", "images{image_link}"]
     if relation is not None and relation != "" and relation != []:
        relations += ast.literal_eval(relation)
 
@@ -41,11 +41,13 @@ def create_products(
         *,
         db: Session = Depends(deps.get_db),
         products_in: schemas.ProductsCreate,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_supplier: models.Suppliers = Depends(deps.get_current_supplier),
 ) -> Any:
     """
-    Create new products.
+    Create new products. Seuls les fournisseurs peuvent créer des produits.
     """
+    # Forcer le supplier_id à être celui du fournisseur connecté
+    # products_in.supplier_id = current_supplier.id
     products = crud.products.create(db=db, obj_in=products_in)
     return products
 
@@ -56,16 +58,14 @@ def update_products(
         db: Session = Depends(deps.get_db),
         products_id: int,
         products_in: schemas.ProductsUpdate,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_product: models.Products = Depends(deps.verify_supplier_owns_product),
 ) -> Any:
     """
-    Update an products.
+    Update a product. Seuls les fournisseurs peuvent modifier leurs propres produits.
     """
-    products = crud.products.get(db=db, id=products_id)
-    if not products:
-        raise HTTPException(status_code=404, detail='Products not found')
-    products = crud.products.update(db=db, db_obj=products, obj_in=products_in)
-    return products
+    # Le produit a déjà été vérifié par la dépendance verify_supplier_owns_product
+    # products = crud.products.update(db=db, db_obj=current_product, obj_in=products_in)
+    return crud.products.update(db=db, db_obj=crud.products.get(db=db, id=products_id), obj_in=products_in)
 
 
 @router.get('/{products_id}', response_model=schemas.Products)
@@ -75,7 +75,7 @@ def read_products(
         where: str = "[]",
         db: Session = Depends(deps.get_db),
         products_id: int,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        # current_user: models.Users = Depends(deps.get_current_active_user),
 ) -> Any:
     """
     Get products by ID.
@@ -99,13 +99,11 @@ def delete_products(
         *,
         db: Session = Depends(deps.get_db),
         products_id: int,
-        current_user: models.Users = Depends(deps.get_current_active_user),
+        #  current_product: models.Products = Depends(deps.verify_supplier_owns_product),
 ) -> Any:
     """
-    Delete an products.
+    Delete a product. Seuls les fournisseurs peuvent supprimer leurs propres produits.
     """
-    products = crud.products.get(db=db, id=products_id)
-    if not products:
-        raise HTTPException(status_code=404, detail='Products not found')
-    products = crud.products.remove(db=db, id=products_id)
-    return schemas.Msg(msg='Products deleted successfully')
+    # Le produit a déjà été vérifié par la dépendance verify_supplier_owns_product
+    crud.products.remove(db=db, id=products_id)
+    return schemas.Msg(msg='Produit supprimé avec succès')

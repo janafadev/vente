@@ -10,3 +10,4 @@ from .crud_reviews import reviews
 from .crud_deliveries import deliveries
 from .crud_cartes import cartes
 from .crud_orders import orders
+from .crud_country import country

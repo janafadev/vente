@@ -1,3 +1,36 @@
+from typing import Dict, Any
+import stripe
+from fastapi import HTTPException
+from app.core.config import settings
+
+
+def initialize_stripe_client() -> None:
+    if not settings.STRIPE_SECRET_KEY:
+        raise HTTPException(status_code=500, detail="Stripe secret key not configured")
+    stripe.api_key = settings.STRIPE_SECRET_KEY
+
+
+def create_payment_intent(amount_cents: int, currency: str, metadata: Dict[str, Any]) -> stripe.PaymentIntent:
+    initialize_stripe_client()
+    if amount_cents <= 0:
+        raise HTTPException(status_code=400, detail="Amount must be positive")
+    try:
+        intent = stripe.PaymentIntent.create(amount=amount_cents, currency=currency, metadata=metadata, automatic_payment_methods={"enabled": True})
+        return intent
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Stripe error: {str(e)}")
+
+
+def verify_webhook_signature(payload: bytes, sig_header: str) -> Any:
+    if not settings.STRIPE_WEBHOOK_SECRET:
+        raise HTTPException(status_code=500, detail="Stripe webhook secret not configured")
+    try:
+        event = stripe.Webhook.construct_event(payload=payload, sig_header=sig_header, secret=settings.STRIPE_WEBHOOK_SECRET)
+        return event
+    except stripe.error.SignatureVerificationError:
+        raise HTTPException(status_code=400, detail="Invalid Stripe signature")
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid payload: {str(e)}")
 import logging
 import os
 import random
